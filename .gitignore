@@ -2,3 +2,5 @@
 /undo
 /undo.exe
 *.test
+config.bat
+node_modules
