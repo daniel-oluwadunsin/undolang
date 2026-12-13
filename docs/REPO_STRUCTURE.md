@@ -9,7 +9,6 @@ undolang/
 ├── STDLIB.md
 ├── LICENSE
 ├── go.mod
-├── .zero-dep.toml
 ├── deps-proof.txt
 ├── Makefile                    # optional convenience; canonical go build must remain obvious
 ├── TESTING.md                  # simple copy/paste human testing guide
@@ -79,7 +78,6 @@ undolang/
 │       └── limitations.html
 │
 ├── docs/
-│   ├── HACKATHON_CONTEXT.md
 │   ├── LANGUAGE.md
 │   ├── TRANSACTIONS.md
 │   ├── SECURITY.md

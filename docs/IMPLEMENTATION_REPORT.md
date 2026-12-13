@@ -1,9 +1,7 @@
 # UndoLang 0.1.0 Implementation Report
 
 Status: repository implementation and local readiness gates are green as of
-2026-08-29. There is no repository-level blocker. Actual submission still
-requires the owner to publish the repository, upload release artifacts if
-desired, record/publish the demo, and submit the hackathon form.
+2026-08-29.
 
 ## What was built
 
@@ -102,7 +100,7 @@ GOTOOLCHAIN=go1.27.0 GOPROXY=off CGO_ENABLED=0 \
 ./undo version
 ```
 
-The one-command judge build may omit the environment selectors:
+The one-command build may omit the environment selectors:
 
 ```sh
 go build -trimpath -buildvcs=false -o undo ./cmd/undo
@@ -173,7 +171,7 @@ Do not delete `.undo` to bypass recovery.
    process. Recovery rolls back only the interrupted transaction; earlier
    committed transactions remain committed.
 8. For the timed version of this flow, use
-   [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md).
+   [the crash-recovery test instructions](../TESTING.md#8-try-crash-recovery).
 9. For a beginner-friendly copy/paste version of this flow, use
    [`TESTING.md`](../TESTING.md).
 
@@ -293,7 +291,7 @@ The PRD acceptance criteria were checked individually:
 |  23 | Two canonical builds are byte-identical                          | PASS — current reproducibility receipt.                                                         |
 |  24 | `STDLIB.md` has at least 10 real substitutions                   | PASS — 15 ledger rows.                                                                          |
 |  25 | Static marketing/docs site has no third-party runtime dependency | PASS — asset/link/dependency tests.                                                             |
-|  26 | README states unsupported/limited semantics honestly             | PASS — build, Track F rationale, guarantees, platform limits, and safety limits are documented. |
+|  26 | README states unsupported/limited semantics honestly             | PASS — build instructions, guarantees, platform limits, and safety limits are documented. |
 
 Result: **26/26 repository acceptance criteria PASS.**
 
@@ -309,8 +307,3 @@ The remaining limitations are intentional v0.1 boundaries:
 - basic modes are preserved where supported, but ownership, ACLs, xattrs,
   timestamps, sparse allocation, resource forks, alternate streams, and
   hard-link identity are not guaranteed.
-
-No limitation should block the hackathon submission. The only submission
-blockers remaining are external actions: publish the public GitHub repository,
-optionally upload the cross-built release artifacts/checksums, record/publish
-the real five-minute demo, and complete the hackathon submission form.

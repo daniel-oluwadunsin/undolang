@@ -201,7 +201,7 @@ V1 may copy file contents and lose hard-link identity.
 
 Document this. Do not promise inode/link-count preservation.
 
-Rollback of an overwritten hard-linked file can alter link topology if implemented naively; safest hackathon policy is to detect `Nlink` where portably available only via platform-specific `Sys()` (not portable) or document that hard-link identity is outside guarantee. If tests reveal dangerous behavior, reject known hard-link cases on supported Unix via build-tagged checks rather than silently corrupt topology.
+Rollback of an overwritten hard-linked file can alter link topology if implemented naively; safest policy is to detect `Nlink` where portably available only via platform-specific `Sys()` (not portable) or document that hard-link identity is outside guarantee. If tests reveal dangerous behavior, reject known hard-link cases on supported Unix via build-tagged checks rather than silently corrupt topology.
 
 ---
 

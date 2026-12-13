@@ -29,7 +29,7 @@ Useful only for:
 
 It is **not needed for implementation** and must never become a runtime dependency.
 
-If Codex already has normal local Git/terminal access, that is enough for the hackathon build.
+If Codex already has normal local Git/terminal access, that is enough to build UndoLang.
 
 ### Web/documentation access — useful
 
@@ -41,7 +41,7 @@ Allow Codex to consult authoritative docs when a Go/platform semantic is uncerta
 - package docs for stdlib APIs;
 - Zero Dependency official context pack.
 
-Prefer `go.dev` / `pkg.go.dev` and official hackathon docs.
+Prefer `go.dev` / `pkg.go.dev`.
 
 ## Skills not required
 
@@ -54,13 +54,13 @@ Do not install a general framework/code-generation skill merely to produce:
 - JSON;
 - docs site.
 
-These are exactly the layers the hackathon wants implemented with standard-library primitives.
+Implement these layers with standard-library primitives.
 
 An OpenAI docs skill is irrelevant unless the product later integrates OpenAI APIs; UndoLang v1 must not do so.
 
 ## Runtime MCP: explicitly no
 
-UndoLang does not need to run as an MCP server for the hackathon.
+UndoLang does not need to run as an MCP server.
 
 AI agents can integrate universally through:
 
@@ -75,10 +75,10 @@ undo recover ... --json
 
 This requires only the `undo` binary and no SDK/protocol package.
 
-Post-hackathon, an MCP adapter could be a separate optional project/artifact, but it should not contaminate the core dependency model.
+An MCP adapter could be a separate optional project/artifact, but it should not contaminate the core dependency model.
 
 ## Important distinction
 
 Development tools used by Codex are not shipped runtime dependencies, but they still must not cause copied/vendored third-party runtime code to land in the repository.
 
-Before final submission, audit source/imports independently of what tools were used to author code.
+Before release, audit source/imports independently of what tools were used to author code.

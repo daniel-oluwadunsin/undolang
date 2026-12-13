@@ -55,7 +55,7 @@ Developer-tool aesthetic:
 - restrained motion;
 - responsive from mobile to desktop;
 - accessible focus states;
-- no gratuitous hackathon gradients that make it feel like a toy.
+- use gradients sparingly.
 
 ## 4. Landing page story
 

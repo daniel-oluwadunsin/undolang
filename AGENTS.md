@@ -6,35 +6,31 @@ These instructions apply to the entire repository. Any nested `AGENTS.md` may ad
 
 Before planning or changing implementation, read in this order:
 
-1. `docs/HACKATHON_CONTEXT.md`
-2. `docs/PRD.md`
-3. `docs/PROGRAM_EXECUTION_MODEL.md`
-4. `docs/DSL_LANGUAGE_SPEC.md`
-5. `docs/TECHNICAL_SPEC.md`
-6. `docs/SECURITY_AND_EDGE_CASES.md`
-7. `docs/REPO_STRUCTURE.md`
-8. `docs/TEST_PLAN.md`
-9. `docs/STDLIB_PLAN.md`
-10. `docs/ENVIRONMENT_AND_RELEASE.md`
-11. `docs/MARKETING_AND_DOCS_SPEC.md`
-12. `docs/TOOLS_SKILLS_MCP.md`
-13. `.agent/PLANS.md`
+1. `docs/PRD.md`
+2. `docs/PROGRAM_EXECUTION_MODEL.md`
+3. `docs/DSL_LANGUAGE_SPEC.md`
+4. `docs/TECHNICAL_SPEC.md`
+5. `docs/SECURITY_AND_EDGE_CASES.md`
+6. `docs/REPO_STRUCTURE.md`
+7. `docs/TEST_PLAN.md`
+8. `docs/STDLIB_PLAN.md`
+9. `docs/ENVIRONMENT_AND_RELEASE.md`
+10. `docs/MARKETING_AND_DOCS_SPEC.md`
+11. `docs/TOOLS_SKILLS_MCP.md`
+12. `.agent/PLANS.md`
 
 If these documents conflict, priority is:
 
-1. `docs/HACKATHON_CONTEXT.md` for competition/dependency rules;
-2. explicit user instruction;
-3. `docs/SECURITY_AND_EDGE_CASES.md` for safety;
-4. `docs/PROGRAM_EXECUTION_MODEL.md` for program-vs-transaction execution semantics;
-5. `docs/DSL_LANGUAGE_SPEC.md` for language syntax/semantics;
-6. `docs/TECHNICAL_SPEC.md` for implementation details;
-7. `PRD.md` for product scope.
+1. explicit user instruction;
+2. `docs/SECURITY_AND_EDGE_CASES.md` for safety;
+3. `docs/PROGRAM_EXECUTION_MODEL.md` for program-vs-transaction execution semantics;
+4. `docs/DSL_LANGUAGE_SPEC.md` for language syntax/semantics;
+5. `docs/TECHNICAL_SPEC.md` for implementation details;
+6. `PRD.md` for product scope.
 
 If a conflict remains material, stop that specific implementation decision and ask the user rather than inventing semantics.
 
-## Zero-dependency law
-
-This repository competes in the Zero Dependency hackathon.
+## Zero-dependency policy
 
 **The shipped runtime must have zero third-party runtime dependencies.**
 
@@ -46,7 +42,7 @@ For Go:
 - Never import `golang.org/x/...`.
 - Never vendor/copypaste a third-party implementation to fake an empty module graph.
 - Never shell out at runtime to Git, curl, sed, cp, mv, rsync, tar, PowerShell, Python, Node, or another separately installed program to implement product functionality.
-- Use the Go standard library and code written in this repository during the eligible hackathon window.
+- Use the Go standard library and code maintained in this repository.
 
 Before suggesting a dependency, stop and find the stdlib/manual implementation. If Go stdlib genuinely has no answer, implement the required narrow behavior ourselves or report the limitation; do not smuggle in a package.
 

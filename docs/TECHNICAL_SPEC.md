@@ -2,7 +2,7 @@
 
 **Target implementation:** Go 1.27, standard library only
 
-**Architecture goal:** production-grade local filesystem transaction runtime within hackathon scope
+**Architecture goal:** production-grade local filesystem transaction runtime
 
 ---
 
@@ -213,7 +213,7 @@ Persist state transitions. In-memory state alone is never authoritative after a 
 
 ## 7. Single-active-transaction rule
 
-Hackathon MVP supports one active transaction per primary root.
+UndoLang v1 supports one active transaction per primary root.
 
 Acquire `.undo/active.lock` using `os.OpenFile(..., O_CREATE|O_EXCL, 0600)`.
 
@@ -678,7 +678,7 @@ Do not invent a custom database for this feature.
 - warnings/limitations;
 - backup retained/cleaned status.
 
-Hackathon core does not promise arbitrary post-commit rollback after subsequent external filesystem changes.
+UndoLang does not promise arbitrary post-commit rollback after subsequent external filesystem changes.
 
 ---
 
@@ -686,7 +686,7 @@ Hackathon core does not promise arbitrary post-commit rollback after subsequent 
 
 Core safety requires backups through rollback/commit finalization.
 
-Recommended hackathon policy:
+Recommended policy:
 
 - on successful `COMMITTED`, remove bulky backups after final commit record/status is durable;
 - retain compact metadata/journal needed for history/audit;

@@ -1,9 +1,8 @@
 # UndoLang demo video script
 
-This is a natural voiceover and recording plan for a **3:30–4:00 minute** submission
-video. It starts at the landing page, explains the language, demonstrates the real
+This is a natural voiceover and recording plan for a **3:30–4:00 minute** project video. It starts at the landing page, explains the language, demonstrates the real
 filesystem operations, and closes with the reproducible-build and standard-library
-receipts required by the Zero Dependency Hackathon.
+checks.
 
 The commands below use a disposable `video-root` directory. Do not point the demo at
 your home directory or an important project. Prepare the fixture before recording so
@@ -14,9 +13,9 @@ the terminal portion stays within the time budget.
 1. Build the binary and confirm the working tree is clean enough for a demo:
 
    ```sh
-   cd /Users/macbook/Desktop/hackathons/undolang
+   cd /path/to/undolang
    make build
-   export UNDO=/Users/macbook/Desktop/hackathons/undolang/dist/undo
+   export UNDO=/path/to/undolang/dist/undo
    ```
 
 2. Open the repository in the IDE, with `examples/fs.undo`,
@@ -25,8 +24,8 @@ the terminal portion stays within the time budget.
 3. Open a second terminal in the disposable example folder:
 
    ```sh
-   cd /Users/macbook/Desktop/undolang-examples
-   export UNDO=/Users/macbook/Desktop/hackathons/undolang/dist/undo
+   cd /path/to/undolang-examples
+   export UNDO=/path/to/undolang/dist/undo
    export DEMO_ROOT="$PWD/video-root"
    mkdir -p "$DEMO_ROOT"
    ```
@@ -162,7 +161,7 @@ transaction, and skipped entries after it. Show that
 > reported with a stable code, and later transactions are marked skipped. It is not
 > an implicit super-transaction.”
 
-### 3:15–3:35 — Reproducible-build bonus
+### 3:15–3:35 — Reproducible builds
 
 **Record:** In the repository terminal, run:
 
@@ -175,7 +174,7 @@ screen.
 
 **Say:**
 
-> “For the reproducible-build bonus, this is one Make command. It builds the same
+> “One Make command checks build reproducibility. It builds the same
 > pinned Go 1.27 artifact twice, hashes both binaries, and fails if the bytes differ.
 > The labeled hashes match exactly.”
 
@@ -187,8 +186,8 @@ statement.
 
 **Say:**
 
-> “The other bonus receipt is `STDLIB.md`: real substitutions such as `flag.FlagSet`,
-> a hand-written parser, `os.Root`, streaming I/O, standard crypto and hashes. The
+> “`STDLIB.md` explains how this project uses the Go standard library, including
+> `flag.FlagSet`, `os.Root`, streaming I/O, standard cryptography, and hashing. The
 > manifest is empty.
 >
 > “UndoLang gives filesystem automation a visible plan, durable journaling, verified
@@ -201,7 +200,5 @@ statement.
 - If the permission transaction is bypassed by a privileged account, show the command
   and say that the host’s privilege model bypassed mode bits; do not claim a failure
   that did not occur.
-- The full crash-kill/recovery matrix is documented in
-  [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md). It is valuable evidence, but the four-minute
-  cut above prioritizes the language, all filesystem operation scenarios, the
-  fail-fast model, and both hackathon bonus receipts.
+- See [Try crash recovery](../TESTING.md#8-try-crash-recovery) for the automated
+  process-kill tests.

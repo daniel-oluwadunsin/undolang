@@ -5,7 +5,6 @@ This file is the living implementation plan for UndoLang.
 Codex must:
 
 - Read `AGENTS.md` first.
-- Read `docs/HACKATHON_CONTEXT.md`.
 - Read `docs/PROGRAM_EXECUTION_MODEL.md`.
 - Read `docs/PRD.md`, `docs/DSL_LANGUAGE_SPEC.md`, and `docs/TECHNICAL_SPEC.md`.
 - Update this plan before beginning each implementation phase.
@@ -31,9 +30,9 @@ active.
 - Phase 6: crash-classifiable prepared metadata, strict journal state replay, source-order execution, post-lock revalidation, postconditions, journal-driven reverse rollback, idempotent recovery, real `run`/`recover`, and nine real-process kill/recover checkpoints.
 - Phase 7: complete help and approval UX, whole-program JSON results, stable exit classes, history/inspect, expanded schema/capabilities, compiled-binary contract tests, and local shell/PowerShell installers.
 - Phase 8: static newsprint landing/docs site, canonical runtime guides, five parser-validated examples, downloadable agent context, responsive navigation, and automated snippet/link/command correctness tests.
-- Phase 9: version 0.1.0, MIT license, Track F metadata, 15-entry stdlib ledger, dependency receipts, byte-identical build proof, local installers, and five-target cross-build/checksum tooling.
+- Phase 9: version 0.1.0, MIT license, 15-entry stdlib ledger, dependency receipts, byte-identical build proof, local installers, and five-target cross-build/checksum tooling.
 - Phase 10: hostile path/state/journal/planner/CLI review, canonical-root and symlink-identity fixes, strict recovery ownership, structured agent failures, permission/no-space classifications, active fuzzing, 100k-tree/256 MiB stress, and final acceptance evidence.
-- Phase 11: final submission-readiness audit, explicit 26-item acceptance matrix, refreshed dependency/reproducibility receipts, complete implementation handoff, and copyable real-kill demo runbook.
+- Phase 11: final release-readiness audit, explicit 26-item acceptance matrix, refreshed dependency/reproducibility receipts, complete implementation handoff, and copyable real-kill demo runbook.
 - Final usability handoff: added a dependency-free `Makefile` for build, gate,
   proof, release, and common CLI commands, plus `TESTING.md` with real
   end-to-end, rollback, JSON-agent, and crash-recovery instructions.
@@ -44,7 +43,7 @@ active.
 
 ## Next
 
-- Submission-only work outside implementation: publish the public repository, upload release artifacts/checksums if desired, record/publish the five-minute demo, and complete the hackathon form.
+- Optional release work includes publishing release artifacts and checksums.
 
 ## Decisions Made During Implementation
 
@@ -118,7 +117,7 @@ None blocking Phases 0-5.
 - Phase 11 final reproducibility: both canonical macOS arm64 builds hash `6a7b1ba6a62e911d4ab93759a9809615efda8369d7347a5e562bc7d336771d2d`.
 - Phase 11 final release cross-build: Linux amd64/arm64, macOS amd64/arm64, and Windows amd64 pass with CGO disabled.
 - Installer bootstrap update: shell syntax/help and documentation were updated for the verified Go 1.27.0 user-local bootstrap; PowerShell execution remains untested on this macOS host.
-- Reproducible-build UX update: `make reproducible-build` is the canonical one-command bonus proof; it builds twice with the pinned offline settings, labels both SHA-256 values, and retains `make repro` as an alias.
+- Reproducible-build UX update: `make reproducible-build` is the canonical one-command reproducibility check; it builds twice with the pinned offline settings, labels both SHA-256 values, and retains `make repro` as an alias.
 - Reproducible-build UX verification: `make reproducible-build` passed twice on macOS arm64; Build A and Build B both printed `6a7b1ba6a62e911d4ab93759a9809615efda8369d7347a5e562bc7d336771d2d`, and the helper reported byte-identical output.
 - Live example update: replaced the abstract multi-file example set with one parser-valid `examples/live-filesystem.undo` program containing selectable seed, upgrade, overwrite, move/delete, rollback, missing-source, permission, and fail-fast transactions; mirrored it to `~/Desktop/undolang-examples` with a disposable-root README.
 - Final usability handoff verification: `make help`, `make build`, `make test`,

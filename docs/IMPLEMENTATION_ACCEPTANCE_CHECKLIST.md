@@ -1,10 +1,8 @@
 # UndoLang Final Acceptance Checklist
 
-Final local audit: 2026-08-29 on macOS arm64 with Go 1.27.0. Repository
-criteria below are green unless explicitly marked as an external submission
-task.
+Final local audit: 2026-08-29 on macOS arm64 with Go 1.27.0. The checklist records the results of that audit.
 
-## Hackathon dependency compliance
+## Dependency checks
 
 - [x] Go 1.27 pinned/documented.
 - [x] `go.mod` has no `require` block.
@@ -113,13 +111,11 @@ task.
 - [x] install.sh/install.ps1 convenience only; source builds can bootstrap a pinned Go 1.27.0 user-locally with checksum verification, while prebuilt installs stay offline.
 - [x] no runtime environment variables/API keys.
 
-## Bonuses/submission
+## Build verification
 
 - [x] STDLIB.md >=10 real substitutions.
 - [x] build twice byte-identical.
 - [x] both SHA-256 hashes published.
 - [x] deps-proof.txt current.
 - [x] reproducible-build.txt current.
-- [x] `.zero-dep.toml` Track F.
 - [x] public license.
-- [ ] Five-minute demo video recorded and published (external submission task; the copyable live procedure is [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md)).

@@ -10,8 +10,6 @@
 
 **Implementation:** Go 1.27 standard library only
 
-**Hackathon:** Zero Dependency, Track F — Open / Wildcard
-
 ---
 
 ## 1. Executive summary
@@ -166,7 +164,7 @@ A user reorganizes/renames/deletes many files.
 
 ## 6. Scope
 
-### 6.1 Required hackathon scope
+### 6.1 Required product scope
 
 The shipped product must include:
 
@@ -261,7 +259,7 @@ Where applicable:
 
 ---
 
-## 7. Explicit non-goals for hackathon release
+## 7. Explicit non-goals for v1
 
 Do not implement these unless every core requirement and test is already complete:
 
@@ -555,7 +553,7 @@ It should work as static files and be deployable to GitHub Pages, but GitHub Pag
 
 ---
 
-## 18. Hackathon-specific requirements
+## 18. Build and distribution requirements
 
 - `go.mod` has no `require` block.
 - No `go.sum` should be necessary.
@@ -565,14 +563,14 @@ It should work as static files and be deployable to GitHub Pages, but GitHub Pag
 - Provide dependency proof.
 - One-command build.
 - Reproducible build script/result with identical hashes from two builds on the same machine/toolchain.
-- Public source and OSI-approved license before submission.
-- Five-minute demo must show real operation, real failure/recovery, empty dependency manifest, and reproducible-build proof.
+- Publish the source under the MIT license.
+- The demo should show real operation, real failure/recovery, empty dependency manifest, and reproducible-build proof.
 
 ---
 
 ## 19. Acceptance criteria
 
-The hackathon core is accepted only when all of the following are true:
+Version 1 meets its acceptance criteria only when all of the following are true:
 
 1. A valid `.undo` file can be parsed from any filesystem location.
 2. Invalid syntax reports line/column and stable error code.
@@ -605,10 +603,10 @@ The hackathon core is accepted only when all of the following are true:
 
 ## 20. Success metrics
 
-Hackathon success is primarily judge-visible:
+Usability targets:
 
-- judge understands problem in <30 seconds;
-- judge can build in one command;
+- a new reader understands the problem in <30 seconds;
+- a new user can build in one command;
 - zero deps verifiable in <5 seconds;
 - first useful plan/run in <2 minutes from README;
 - crash/recovery demo succeeds deterministically when process is actually killed at a known externally orchestrated point;
@@ -616,7 +614,7 @@ Hackathon success is primarily judge-visible:
 - limitations are explicit;
 - no feature exists only as a UI/demo facade.
 
-Post-hackathon product metrics, if continued:
+Product metrics:
 
 - successful transaction rate,
 - rollback success rate,

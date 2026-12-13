@@ -6,26 +6,13 @@ UndoLang is a small, deliberately constrained `.undo` language and a crash-recov
 
 The result is not a general-purpose scripting language and it is not a promise of magical atomic visibility. It is a focused safety boundary for filesystem changes whose intermediate state matters. External programs may observe the work while it is running, and platform-specific durability limits are documented honestly; what UndoLang adds is an explicit program model, a reviewable plan, a durable record of what happened, and a recovery path when reality does not follow the happy path.
 
-## Submission
+## Project resources
 
-- **Demo video:** [UndoLang on YouTube](https://youtu.be/0CjBEfw2E6o)
-- **Live documentation and landing page:** [stalwart-sunshine-8747ed.netlify.app](https://stalwart-sunshine-8747ed.netlify.app/)
-- **Source repository:** [github.com/daniel-oluwadunsin/undolang](https://github.com/daniel-oluwadunsin/undolang)
-- **Track:** [Zero Dependency Hackathon](https://zerodepshack.com/) — **Track F, Open/Wildcard**
-- **License:** MIT — see [`LICENSE`](LICENSE)
+- [Try UndoLang locally](TESTING.md).
+- [Read the online documentation](https://stalwart-sunshine-8747ed.netlify.app/).
+- [View the MIT license](LICENSE).
 
-UndoLang is a Track F project because it is a useful systems tool that normally invites a CLI framework, parser generator, filesystem utility library, transaction engine, database, checksum package, and recovery framework. The submission replaces those layers with an intentionally small implementation built on Go’s standard library. The empty module graph, [`STDLIB.md`](STDLIB.md), [`deps-proof.txt`](deps-proof.txt), reproducible-build receipt, and one-command Makefile workflow are the evidence, not marketing shorthand.
-
-### How the submission maps to the judging rubric
-
-| Judging dimension                    | What this repository demonstrates                                                                                                                                                                               |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Functionality & Usefulness (35%)** | A runnable language and CLI for real multi-file migrations, upgrades, cleanup, and agent-reviewed filesystem work; six reversible operations; planning, execution, rollback, recovery, history, and inspection. |
-| **Zero-Dependency Craft (30%)**      | Go 1.27 standard library only, an empty `go.mod` dependency graph, a concrete [`STDLIB.md`](STDLIB.md) substitution ledger, offline tests, dependency proof, and no runtime shell-outs.                         |
-| **Code Quality & Idiom (25%)**       | Small ownership-focused packages, bounded streaming algorithms, explicit state machines, capability-root enforcement, defensive parsing, durable sync points, fuzz tests, race tests, and fail-closed recovery. |
-| **Innovation (10%)**                 | A constrained filesystem programming language that makes rollback intent, preconditions, postconditions, and crash recovery inspectable without a workflow framework or database.                               |
-
-The repository also supplies the **Reproducible Build** and **STDLIB Log** bonus evidence: `make reproducible-build` prints two byte-identity hashes, and `STDLIB.md` documents more than ten real package-to-standard-library substitutions.
+UndoLang uses the Go standard library. [STDLIB.md](STDLIB.md) documents the implementation choices, and `make reproducible-build` builds twice and compares the SHA-256 hashes.
 
 ## Why filesystem transactions matter
 
@@ -275,7 +262,7 @@ CGO_ENABLED=0 GOTOOLCHAIN=go1.27.0 GOPROXY=off \
 
 If no compatible compiler is found, the installers can download the official Go 1.27.0 archive, verify its pinned SHA-256 checksum, and place it in a user-local UndoLang toolchain directory. Use `--no-install-go` or `-NoInstallGo` to require an entirely offline/local install. No administrator privileges are required.
 
-## Reproducible build bonus
+## Reproducible builds
 
 Run one Make target to build twice with the pinned toolchain and print both hashes:
 
@@ -355,7 +342,7 @@ The repository includes table-driven and integration coverage for:
 - compiled-binary CLI behavior, JSON purity, approvals, exit codes, history, inspect, examples, and documentation snippets;
 - race detection, opt-in large-file/tree stress checks, dependency proof, reproducible builds, and Linux/macOS/Windows cross-builds.
 
-`go list -m all` is intentionally part of the submission evidence: it must print only the main module.
+`go list -m all` verifies the dependency graph. It should print only the main module.
 
 ## Documentation and agent context
 
@@ -391,6 +378,6 @@ deps-proof.txt            dependency proof receipt
 
 ## Status
 
-UndoLang 0.1.0 is a complete submission artifact for the Zero Dependency Hackathon: a real language front end, capability-scoped planner, durable journal, reversible filesystem primitives, transaction runner, fresh-process crash recovery, machine-readable CLI, static documentation site, and reproducible-build/dependency receipts. The project chooses a narrow, explainable filesystem surface over shell compatibility or a claim of universal filesystem atomicity.
+UndoLang 0.1.0 includes a language front end, capability-scoped planner, durable journal, reversible filesystem primitives, transaction runner, fresh-process crash recovery, machine-readable CLI, static documentation site, and reproducible-build/dependency receipts. The project chooses a narrow, explainable filesystem surface over shell compatibility or a claim of universal filesystem atomicity.
 
 Built by [Daniel Oluwadunsin](https://github.com/daniel-oluwadunsin).

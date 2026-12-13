@@ -19,7 +19,7 @@ The language must be:
 - trivial to parse with a handwritten recursive-descent parser;
 - explicit about destructive behavior;
 - deterministic;
-- non-Turing-complete in the hackathon release;
+- non-Turing-complete in v1;
 - impossible to use as an arbitrary shell escape;
 - composed only of operations the runtime understands well enough to plan, journal, recover, and reverse.
 
@@ -391,9 +391,9 @@ Do not preserve parser tokens as the execution model. Parser output should becom
 
 The DSL contract is versioned independently from binary version.
 
-Hackathon release may hard-code `undo-dsl/1` in `capabilities --json` and `schema --json`.
+UndoLang v1 may hard-code `undo-dsl/1` in `capabilities --json` and `schema --json`.
 
-Do not add a source-level version directive unless there is a real compatibility need during the hackathon.
+Do not add a source-level version directive unless there is a real compatibility need in v1.
 
 ## 13. Examples
 

@@ -1,6 +1,6 @@
 # Standard-Library Implementation
 
-The canonical, judge-facing ledger is [`../STDLIB.md`](../STDLIB.md). It documents more than ten concrete substitutions and links each one to the production source that implements it.
+The canonical ledger is [`../STDLIB.md`](../STDLIB.md). It documents more than ten concrete substitutions and links each one to the production source that implements it.
 
 Dependency invariants:
 

@@ -181,7 +181,7 @@ After `undo recover` resolves the active failed/interrupted transaction:
 - later transactions remain unexecuted;
 - the user/agent may explicitly run a remaining named transaction with `--transaction NAME`, or rerun the program if its authored preconditions/idempotency make that safe.
 
-Do not silently skip previously committed transactions based only on name/path heuristics. A future explicit program-run/resume feature may add stronger orchestration, but it is outside the core hackathon scope.
+Do not silently skip previously committed transactions based only on name/path heuristics. A future explicit program-run/resume feature may add stronger orchestration, but it is outside the v1 scope.
 
 ## 9. Machine-readable contract
 

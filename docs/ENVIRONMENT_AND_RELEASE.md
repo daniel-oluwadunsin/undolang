@@ -36,7 +36,7 @@ Useful release variables provided by Go toolchain:
 
 Do not require `SOURCE_DATE_EPOCH` unless the final implementation genuinely needs it. Prefer a build that is deterministic without time injection.
 
-## 4. Canonical one-command judge build
+## 4. Canonical one-command build
 
 The README should present the simplest direct command prominently:
 
@@ -49,8 +49,6 @@ This satisfies the one-command-build expectation and makes the dependency model 
 `Makefile`/scripts may be provided as convenience but must not hide the actual build.
 
 ## 5. Reproducible build
-
-Target bonus: +5.
 
 Use pinned Go 1.27 toolchain and the same exact command for two builds on the same machine.
 
@@ -87,7 +85,7 @@ GOPROXY=off go build -trimpath -buildvcs=false -o undo ./cmd/undo
 
 Expected module list: one line, the main module.
 
-Write actual output to `deps-proof.txt` close to submission.
+Write actual output to `deps-proof.txt` when verifying a release.
 
 ## 7. Release targets
 
@@ -144,7 +142,7 @@ may download the pinned official Go 1.27.0 archive from `go.dev`, verify its
 SHA-256 checksum, and place it under the user's UndoLang toolchain directory.
 This is an opt-out convenience for source builds, not a runtime dependency;
 `--no-install-go` keeps the path entirely offline. Avoid making `curl | sh` the
-canonical hackathon instruction.
+recommended installation command.
 
 ### Windows convenience
 
@@ -162,7 +160,7 @@ For source builds it follows the same policy as `install.sh`; use
 
 Only implement `undo install` if core correctness is complete and the behavior is simple/portable. It can use `os.Executable`, `os.UserHomeDir`, and normal file-copy primitives.
 
-It is not required for hackathon success.
+Running the binary directly is supported.
 
 ## 10. State location
 

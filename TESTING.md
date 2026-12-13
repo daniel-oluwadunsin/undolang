@@ -58,7 +58,7 @@ make stress
 make crash-test
 ```
 
-For the focused reproducible-build bonus proof (with labeled Build A/Build B
+For the focused reproducible-build check (with labeled Build A/Build B
 hashes), run:
 
 ```sh
@@ -212,12 +212,6 @@ to recover them:
 ```sh
 make crash-test
 ```
-
-For a narrated five-minute demonstration, follow the real process-kill
-runbook in [`docs/DEMO_RUNBOOK.md`](docs/DEMO_RUNBOOK.md). It tells you exactly
-when to send `kill -TERM`, how to wait for the durable marker, and how to run a
-fresh `recover` process. Do not claim a crash demo succeeded unless the process
-was actually killed while the transaction was unresolved.
 
 ## Useful command meanings
 

@@ -1,6 +1,6 @@
 # UndoLang Zero-Dependency / STDLIB Plan
 
-This document is a planning precursor to the final hackathon `STDLIB.md`. The implemented repository must replace claims with exact package/file references and honest notes.
+This document is a planning precursor to the standard library ledger in `STDLIB.md`. The implemented repository must replace claims with exact package/file references and honest notes.
 
 ## Non-negotiable dependency invariant
 
@@ -58,7 +58,7 @@ GOPROXY=off go test ./...
 GOPROXY=off go build -trimpath -buildvcs=false -o /tmp/undo-deps-proof ./cmd/undo
 ```
 
-If avoiding `wc` for purity/Windows portability matters, write a tiny Go stdlib proof helper under `scripts/` or use a Go test to inspect `go list -m all` output. Build scripts are not runtime, but judge clarity matters.
+If avoiding `wc` for purity/Windows portability matters, write a tiny Go stdlib proof helper under `scripts/` or use a Go test to inspect `go list -m all` output. Keep the build verification steps readable.
 
 ## CGO
 
@@ -68,13 +68,6 @@ Target `CGO_ENABLED=0` for canonical release/reproducible builds unless a concre
 
 `GOPROXY=off` must be used in final test/build proof. With no third-party modules, the project should build entirely from the installed Go toolchain and repository source.
 
-## Package Killer
+## Describing substitutions
 
-Do not claim this bonus by saying “we replace shell scripting” or “we replace a transaction package” unless the implementation is intentionally API/behavior compatible with a specific named package people install.
-
-The core project already has a stronger +8 strategy:
-
-- Reproducible Build +5
-- STDLIB Log +3
-
-Package Killer is optional and must not distort product architecture.
+Do not describe substitutions as “we replace shell scripting” or “we replace a transaction package” unless the implementation is intentionally API/behavior compatible with a specific named package people install.

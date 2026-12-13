@@ -2,13 +2,6 @@
 
 These references informed the handoff. Product behavior should always follow the repository specifications plus verified official docs.
 
-## Zero Dependency hackathon
-
-- Official site: https://zerodepshack.com/
-- Official cheat sheets: https://zerodepshack.com/cheatsheets
-- Official context pack: https://zerodepshack.com/zero-dependency-context.txt
-- Discord for rulings not covered by the pack: https://discord.com/invite/xfYPDZYqeh
-
 ## Go 1.27
 
 - Go 1.27 release notes: https://go.dev/doc/go1.27
@@ -38,8 +31,6 @@ Important verified points:
 Relevant principle: root/nested `AGENTS.md` files are a durable way to instruct Codex about repository conventions and verification; an ExecPlan is useful for long significant work.
 
 ## Source priority
-
-For hackathon rules: `HACKATHON_CONTEXT.md` is authoritative.
 
 For Go API behavior: use the exact Go 1.27 official documentation/source, not remembered behavior from older Go versions.
 

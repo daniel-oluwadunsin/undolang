@@ -2,12 +2,11 @@
 
 This file captures decisions already made. Do not reopen them unless implementation reveals a genuine safety/correctness blocker.
 
-## Product and track
+## Product
 
 - Product name: **UndoLang**.
 - CLI executable: **`undo`**.
 - Script extension: **`.undo`**.
-- Hackathon submission track: **Track F — Open / Wildcard**.
 - Implementation language: **Go 1.27**.
 - Runtime dependency policy: **Go standard library only. `go.mod` must contain no `require` block.**
 - Marketing/docs: static HTML + CSS + vanilla JavaScript under `marketing/`; no framework, no npm, no CDN requirement.
@@ -100,9 +99,7 @@ Required conditions:
 - Provide a local `install.sh` convenience path for macOS/Linux and a PowerShell equivalent for Windows, but these must not be runtime requirements. If a source build lacks Go 1.27.x, the installers may fetch and checksum-verify the official Go 1.27.0 archive into a user-local toolchain directory; copying a prebuilt binary remains fully offline. `--no-install-go` / `-NoInstallGo` disables bootstrap.
 - No installer may make the product depend on a daemon, package manager, database, or cloud service.
 
-## Bonus strategy
+## Build and dependency verification
 
-- Target reproducible build (+5).
-- Target STDLIB Log (+3).
-- Do not pursue Single File if it harms architecture/code quality.
-- Package Killer only if honestly earned by the final implementation.
+- Verify reproducible builds.
+- Document meaningful uses of the standard library in `STDLIB.md`.

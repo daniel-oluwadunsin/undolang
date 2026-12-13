@@ -9,9 +9,9 @@ Prompts after Prompt 0 are designed as follow-up prompts in the same Codex proje
 ## Prompt 0 — Bootstrap, read the specs, create the implementation plan
 
 ```text
-You are the principal engineer responsible for implementing UndoLang, a production-grade crash-safe filesystem transaction runtime and DSL in Go 1.27 for the Zero Dependency hackathon.
+You are the principal engineer responsible for implementing UndoLang, a production-grade crash-safe filesystem transaction runtime and DSL in Go 1.27.
 
-Before writing any implementation code, read and obey the root AGENTS.md. Then read every document it lists in its mandatory reading order, especially HACKATHON_CONTEXT.md, PRD.md, PROGRAM_EXECUTION_MODEL.md, DSL_LANGUAGE_SPEC.md, TECHNICAL_SPEC.md, SECURITY_AND_EDGE_CASES.md, TEST_PLAN.md, STDLIB_PLAN.md, ENVIRONMENT_AND_RELEASE.md, and .agent/PLANS.md.
+Before writing any implementation code, read and obey the root AGENTS.md. Then read every document it lists in its mandatory reading order, especially PRD.md, PROGRAM_EXECUTION_MODEL.md, DSL_LANGUAGE_SPEC.md, TECHNICAL_SPEC.md, SECURITY_AND_EDGE_CASES.md, TEST_PLAN.md, STDLIB_PLAN.md, ENVIRONMENT_AND_RELEASE.md, and .agent/PLANS.md.
 
 Non-negotiable: the runtime is Go 1.27 standard library only. go.mod must never gain a require block. Do not use golang.org/x, third-party packages, vendored source, package managers, external runtime executables, databases, cloud APIs, or frameworks. If you feel tempted to add a dependency, stop and solve the narrow requirement with stdlib/manual code or report a real blocker.
 
@@ -330,9 +330,9 @@ Report pages created
 ## Prompt 9 — Zero-dependency proof, reproducible build, release artifacts
 
 ```text
-Proceed with Phase 9: harden build/release reproducibility and produce the hackathon receipts.
+Proceed with Phase 9: harden build/release reproducibility and record the build and dependency checks.
 
-Reread HACKATHON_CONTEXT.md, STDLIB_PLAN.md, ENVIRONMENT_AND_RELEASE.md, TECHNICAL_SPEC build section, TEST_PLAN reproducibility/dependency sections, and AGENTS.md. Update the ExecPlan.
+Reread STDLIB_PLAN.md, ENVIRONMENT_AND_RELEASE.md, TECHNICAL_SPEC build section, TEST_PLAN reproducibility/dependency sections, and AGENTS.md. Update the ExecPlan.
 
 Tasks:
 - audit every Go import and repository asset for third-party runtime dependency;
@@ -347,7 +347,7 @@ Tasks:
 - ensure version embedding does not inject current time/random/VCS dirty metadata;
 - create release/install instructions.
 
-Do not claim +5 until byte-identical output is actually proven.
+Confirm the binaries match before reporting the build as reproducible.
 
 Run full tests after build changes. Report exact evidence.
 ```
@@ -390,25 +390,24 @@ Run full gates at the end and provide a concise audit report.
 
 ---
 
-## Prompt 11 — Final hackathon/submission readiness and implementation report
+## Prompt 11 — Final release readiness and implementation report
 
 ```text
-Proceed with the final readiness pass. Do not add new product features unless necessary to fix a correctness/submission blocker.
+Proceed with the final readiness pass. Do not add new product features unless necessary to fix a correctness or release blocker.
 
-Read HACKATHON_CONTEXT.md and every project requirement document one final time. Compare the actual repository against every PRD acceptance criterion and hackathon deliverable.
+Review the project requirements and check the repository against each PRD acceptance criterion.
 
 Tasks:
 1. Run the complete test/build/dependency/reproducibility gates.
 2. Verify go.mod empty dependency graph in five seconds.
 3. Verify every examples/*.undo file parses and plans.
 4. Verify marketing/docs examples match actual syntax.
-5. Verify README contains one-command build, usage, Track F rationale, honest guarantees/limitations.
+5. Verify README contains one-command build, usage, guarantees, and limitations.
 6. Verify STDLIB.md >=10 real substitutions.
 7. Verify deps-proof.txt contains actual current output.
 8. Verify reproducible-build.txt contains actual identical hashes.
-9. Verify .zero-dep.toml has Track F and final one-line pitch.
-10. Verify public license exists.
-11. Create/update IMPLEMENTATION_REPORT.md with:
+9. Verify public license exists.
+10. Create/update IMPLEMENTATION_REPORT.md with:
    - what was built;
    - architecture/package map;
    - exact required local toolchain;
@@ -420,12 +419,12 @@ Tasks:
    - commands/tests actually run and results;
    - tested OS/architectures vs cross-build-only;
    - known limitations;
-   - any remaining issue that should block submission.
-12. Create a 5-minute demo runbook/script based only on real behavior. Do not fake failures; use a real process kill where the demo needs crash recovery.
+   - any remaining issue that should block the release.
+11. Create a 5-minute demo runbook/script based only on real behavior. Do not fake failures; use a real process kill where the demo needs crash recovery.
 
 If any acceptance criterion is not met, say so explicitly and fix blockers before calling the project complete. Do not sugarcoat readiness.
 
-At the end, give me a concise final report and exact next actions I need to perform manually (for example GitHub repo publication, release upload, video recording, Hackathon submission form). Do not invent API keys or environment variables.
+At the end, give me a concise final report and exact next actions I need to perform manually (for example GitHub repo publication, release upload, video recording). Do not invent API keys or environment variables.
 ```
 
 ---
@@ -433,7 +432,7 @@ At the end, give me a concise final report and exact next actions I need to perf
 ## Optional Prompt 12 — Only if time remains after all gates are green
 
 ```text
-All core requirements and final gates must already be green. Review the scoring rubric and identify ONE high-value polish improvement that does not weaken correctness, add a dependency, or expand the DSL into a general language. Examples could be better plan visualization, stronger journal inspection, improved install UX, or more polished documentation.
+All core requirements and final gates must already be green. Review the acceptance criteria and identify one improvement that does not weaken correctness, add a dependency, or expand the DSL into a general language. Examples could be better plan visualization, stronger journal inspection, improved install UX, or more polished documentation.
 
-Propose the improvement first with expected score impact, implementation risk, and verification. Do not implement until I approve it.
+Propose the improvement first with expected user benefit, implementation risk, and verification. Do not implement until I approve it.
 ```
